@@ -57,6 +57,7 @@ const today = new Date().toISOString().slice(0, 10);
 </style>
 <script>
   import { readAttribution, track } from '../lib/attribution';
+  import { sourceOf } from '../lib/source';
   import { SITE } from '../data/site';
 
   const toText = (d: Record<string, string>) =>
@@ -76,7 +77,7 @@ const today = new Date().toISOString().slice(0, 10);
     const data = () => Object.fromEntries(new FormData(form)) as Record<string, string>;
     const openWa = () => {
       track('whatsapp_click', { page: location.pathname, from: 'form' });
-      window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(toText(data()))}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(toText(data()) + `\n\n(Ref: website form · ${sourceOf(readAttribution())} · ${location.pathname})`)}`, '_blank', 'noopener');
     };
     form.querySelector('[data-wa]')?.addEventListener('click', openWa);
     let started = false;
@@ -101,8 +102,9 @@ const today = new Date().toISOString().slice(0, 10);
           body: JSON.stringify({ ...data(), page: location.pathname, attribution: readAttribution() }),
         });
         if (!res.ok) throw new Error(String(res.status));
-        track('generate_lead', { page: location.pathname, tour: data().tour });
-        location.href = '/thank-you/';
+        const { id } = await res.json();
+        track('generate_lead', { page: location.pathname, tour: data().tour, lead_id: id });
+        location.href = `/thank-you/?ref=${encodeURIComponent(id || '')}`;
       } catch {
         btn.disabled = false;
         status.innerHTML = 'We could not send this right now. Please tap "Send on WhatsApp instead" or email <a href="mailto:' + SITE.email + '">' + SITE.email + '</a>.';

@@ -6,5 +6,11 @@ import { waLink } from '../data/site';
 <Base title="Thank you | Salvince Tours and Travel" description="Your safari request has been received." noindex>
   <PageHero title="Thank you, your request is on its way" lead="A Salvince safari planner will reply within 24 hours. For a faster answer, message us on WhatsApp.">
     <p><a class="btn btn--wa" href={waLink('Hello Salvince, I just sent a quote request on your website.')} data-track="whatsapp_click">Message us on WhatsApp</a></p>
+    <p class="ref" hidden>Your reference number: <strong></strong></p>
   </PageHero>
+  <script>
+    const id = new URLSearchParams(location.search).get('ref');
+    const el = document.querySelector<HTMLElement>('.ref');
+    if (id && /^SV-[\w-]+$/.test(id) && el) { el.querySelector('strong')!.textContent = id; el.hidden = false; }
+  </script>
 </Base>

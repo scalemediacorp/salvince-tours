@@ -68,8 +68,9 @@ const gaId = import.meta.env.PUBLIC_GA_ID ?? SITE.gaId;
     <script>
       // Keep first-touch attribution (UTM, gclid, referrer) for 90 days so
       // every inquiry records where the lead came from (commission tracking).
-      import { captureAttribution } from '../lib/attribution';
+      import { captureAttribution, tagWhatsAppLinks } from '../lib/attribution';
       captureAttribution();
+      tagWhatsAppLinks();
     </script>
   </body>
 </html>
