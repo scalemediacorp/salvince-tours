@@ -1,0 +1,41 @@
+---
+import { SITE, NAV } from '../data/site';
+import { TOURS, tourUrl } from '../data/tours';
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr__grid">
+    <div>
+      <p class="ftr__brand">{SITE.name}</p>
+      <p>{SITE.tagline}</p>
+      <p>{SITE.license}.</p>
+    </div>
+    <div>
+      <p class="ftr__h">Popular safaris</p>
+      <ul>{TOURS.filter((t) => t.featured).map((t) => <li><a href={tourUrl(t)}>{t.title}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="ftr__h">Explore</p>
+      <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}<li><a href="/contact-us/">Contact</a></li></ul>
+    </div>
+    <address>
+      <p class="ftr__h">Talk to us</p>
+      {SITE.phones.map((p, i) => <a href={`tel:${p}`} data-track="phone_click">{SITE.phonesDisplay[i]}</a>)}
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <span>{SITE.address.locality}, {SITE.address.countryName}</span>
+      <a href={SITE.social.facebook} rel="noopener">Facebook</a>
+    </address>
+  </div>
+  <div class="wrap ftr__base">© {year} {SITE.name}. All prices in US dollars per person.</div>
+</footer>
+<style>
+  .ftr { background: var(--forest-900); color: rgb(247 243 234 / .85); padding-block: 4rem 6rem; font-size: .95rem; }
+  .ftr a { color: var(--bone); text-decoration: none; }
+  .ftr a:hover { color: var(--ochre-500); }
+  .ftr__grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .ftr__brand { font-family: var(--font-display); font-size: 1.5rem; color: var(--bone); }
+  .ftr__h { font-weight: 700; color: var(--ochre-500); text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+  .ftr ul { list-style: none; padding: 0; margin: 0; } .ftr li { margin-bottom: .4rem; }
+  address { font-style: normal; display: flex; flex-direction: column; gap: .4rem; }
+  .ftr__base { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .12); font-size: .85rem; opacity: .7; }
+</style>

@@ -1,0 +1,24 @@
+---
+import type { Faq } from '../data/tours';
+interface Props { faqs: Faq[]; title?: string }
+const { faqs, title = 'Frequently asked questions' } = Astro.props;
+---
+{faqs.length > 0 && (
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">{title}</h2>
+    {faqs.map((f) => (
+      <details>
+        <summary><h3>{f.q}</h3></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </section>
+)}
+<style>
+  .faq details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq summary::after { content: '+'; font-size: 1.5rem; line-height: 1; color: var(--ochre-600); }
+  .faq details[open] summary::after { content: '−'; }
+  .faq h3 { margin: 0; font-size: 1.15rem; }
+  .faq p { margin: .75rem 0 0; color: var(--ink-2); max-width: 70ch; }
+</style>

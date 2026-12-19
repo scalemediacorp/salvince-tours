@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import TourCard from './TourCard.astro';
+import CtaBand from './CtaBand.astro';
+import type { Park } from '../data/parks';
+import imported from '../data/imported.json';
+import { TOURS } from '../data/tours';
+import { SITE } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+interface Props { park: Park }
+const { park: p } = Astro.props;
+const url = `/${p.slug}/`;
+const body: string | undefined = (imported as any).parks[p.slug]?.bodyHtml;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Attractions', url: '/attractions/' }, { name: p.name, url }];
+const tours = TOURS.filter((t) => t.parks.includes(p.name));
+const attraction = { '@type': ['TouristAttraction', 'Park'], name: p.name, description: p.summary, url: SITE.url + url, address: { '@type': 'PostalAddress', addressCountry: 'UG' } };
+const desc = `${p.name} guide: ${p.activities.slice(0, 3).join(', ').toLowerCase()}, how to get there from Kampala, and private safaris that visit ${p.short}.`;
+---
+<Base title={`${p.name}: Guide & Safaris | Salvince Tours`} description={desc} schema={[attraction, breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Park guide" title={p.name} lead={p.summary} />
+  <section class="section"><div class="wrap prose">
+    <div class="facts">
+      <p><strong>Getting there:</strong> {p.driveFromKampala} from Kampala.</p>
+      <p><strong>Top activities:</strong> {p.activities.join(', ')}.</p>
+    </div>
+    {body && <Fragment set:html={body} />}
+  </div></section>
+  {tours.length > 0 && <section class="section section--bone"><div class="wrap"><h2>Safaris that visit {p.short}</h2><div class="grid grid-3">{tours.map((t) => <TourCard tour={t} />)}</div></div></section>}
+  <CtaBand />
+</Base>
+<style>.facts { background: var(--bone); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 2rem; } .facts p { margin: .25rem 0; }</style>

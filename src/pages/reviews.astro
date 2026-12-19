@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Reviews', url: '/reviews/' }];
+---
+<Base title="Guest Reviews | Salvince Tours and Travel" description="What guests say about their Uganda safaris and gorilla treks with Salvince Tours and Travel." schema={[breadcrumbs(crumbs)]} noindex>
+  <PageHero crumbs={crumbs} eyebrow="Reviews" title="What our guests say" lead="Real reviews from real guests. This page goes live once the first reviews are collected." />
+</Base>

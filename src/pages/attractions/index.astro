@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { PARKS, parkUrl } from '../../data/parks';
+import { breadcrumbs } from '../../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Attractions', url: '/attractions/' }];
+---
+<Base title="Uganda National Parks and Attractions Guide | Salvince Tours" description="A local guide to Uganda's top national parks: Bwindi, Queen Elizabeth, Kibale, Murchison Falls, Lake Mburo and the Rwenzori Mountains, with drive times and activities." schema={[breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Attractions" title="Uganda's national parks, explained by local guides" lead="What each park is best for, how long it takes to get there from Kampala, and which of our safaris visit it." />
+  <section class="section"><div class="wrap grid grid-3">
+    {PARKS.map((p) => (
+      <article class="pk"><h2><a href={parkUrl(p)}>{p.name}</a></h2><p>{p.summary}</p><p class="pk__m">{p.driveFromKampala} from Kampala</p></article>
+    ))}
+  </div></section>
+</Base>
+<style>
+  .pk { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; background: #fff; }
+  .pk h2 { font-size: var(--step-1); } .pk h2 a { color: var(--forest-900); text-decoration: none; }
+  .pk__m { font-size: var(--step--1); color: var(--ochre-600); font-weight: 600; margin: 0; }
+</style>

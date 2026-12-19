@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import TourCard from '../components/TourCard.astro';
+import TrustBar from '../components/TrustBar.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { TOURS } from '../data/tours';
+import { PARKS, parkUrl } from '../data/parks';
+import { SITE, waLink } from '../data/site';
+const featured = TOURS.filter((t) => t.featured);
+---
+<Base title="Uganda Gorilla Trekking & Safari Tours | Salvince Tours and Travel" description="Private Uganda safaris and gorilla trekking tours from $800 per person, run by a UTB-licensed Kampala team. Bwindi gorillas, Kibale chimps, Queen Elizabeth and Murchison Falls.">
+  <section class="hhero">
+    <div class="wrap hhero__in">
+      <div>
+        <p class="eyebrow">Uganda Awaits</p>
+        <h1>Gorilla trekking and private safaris in Uganda, planned by locals</h1>
+        <p class="lead">Salvince Tours and Travel is a licensed tour operator in Kampala. We run private gorilla treks in Bwindi, chimpanzee tracking in Kibale and wildlife safaris from 3 to 16 days, from $800 per person.</p>
+        <div class="hhero__cta">
+          <a class="btn btn--primary" href="/tours/">See all safaris</a>
+          <a class="btn btn--ghost" href="/gorilla-trekking-uganda/">Gorilla trekking guide</a>
+        </div>
+      </div>
+      <InquiryForm compact id="hero-inquiry" />
+    </div>
+  </section>
+  <TrustBar />
+  <section class="section section--bone">
+    <div class="wrap">
+      <p class="eyebrow">Most booked</p>
+      <h2>Popular Uganda safaris</h2>
+      <div class="grid grid-3">{featured.map((t) => <TourCard tour={t} />)}</div>
+      <p style="margin-top:2rem"><a class="btn btn--ghost" href="/tours/">All {TOURS.length} safari packages</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Where we go</p>
+      <h2>Uganda's national parks</h2>
+      <ul class="parks">{PARKS.map((p) => <li><a href={parkUrl(p)}><strong>{p.short}</strong><span>{p.activities.slice(0, 2).join(' · ')}</span></a></li>)}</ul>
+    </div>
+  </section>
+  <section class="section section--bone">
+    <div class="wrap how">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>From first message to the forest</h2>
+      </div>
+      <ol>
+        <li><strong>Tell us your plans.</strong> Send the form or a <a href={waLink('Hello Salvince, I would like to plan a safari.')} data-track="whatsapp_click">WhatsApp message</a> with dates and group size.</li>
+        <li><strong>Get a tailored quote in 24 hours.</strong> We check permit and lodge availability before we quote.</li>
+        <li><strong>Confirm with a deposit.</strong> We book permits and lodges in your name and send the final itinerary.</li>
+        <li><strong>Travel.</strong> Your driver-guide meets you at Entebbe airport or your Kampala hotel.</li>
+      </ol>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .hhero { background: linear-gradient(180deg, var(--bone), var(--paper)); padding-block: 3rem 4rem; }
+  .hhero__in { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 1000px) { .hhero__in { grid-template-columns: 1.1fr 1fr; } .hhero h1 { margin-top: 1rem; } }
+  .hhero__cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .parks { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .parks a { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--ink); background: #fff; }
+  .parks strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--forest-900); }
+  .parks span { color: var(--ink-2); font-size: .9rem; }
+  .how { display: grid; gap: 2rem; } @media (min-width: 900px) { .how { grid-template-columns: 1fr 1.4fr; } }
+  .how ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 1rem; }
+</style>

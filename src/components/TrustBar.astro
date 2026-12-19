@@ -1,0 +1,15 @@
+---
+import { SITE } from '../data/site';
+---
+<ul class="trust wrap" aria-label="Why book with us">
+  <li><strong>Licensed</strong><span>{SITE.license}</span></li>
+  <li><strong>Local team</strong><span>Based in Kampala, on the ground in every park</span></li>
+  <li><strong>Private trips</strong><span>Your own vehicle, guide and dates</span></li>
+  <li><strong>Fast replies</strong><span>Answer within 24 hours, often on WhatsApp the same hour</span></li>
+</ul>
+<style>
+  .trust { list-style: none; padding: 1.5rem 0; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .trust li { display: flex; flex-direction: column; padding-left: 1rem; border-left: 3px solid var(--ochre-500); }
+  .trust strong { font-family: var(--font-display); font-size: 1.15rem; color: var(--forest-900); }
+  .trust span { font-size: .9rem; color: var(--ink-2); }
+</style>

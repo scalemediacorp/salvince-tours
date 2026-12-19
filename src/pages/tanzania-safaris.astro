@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TourList from '../components/TourList.astro';
+import TourCard from '../components/TourCard.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { TOURS, toursFor } from '../data/tours';
+import { breadcrumbs } from '../lib/schema';
+const safaris = [...toursFor('tanzania'), ...TOURS.filter((t) => t.parks.some((p) => /Serengeti|Ngorongoro/.test(p)) && t.country !== 'tanzania')];
+const excursions = toursFor('tanzania', 'excursion');
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Tanzania and Zanzibar', url: '/tanzania-safaris/' }];
+---
+<Base title="Tanzania Safaris & Zanzibar Tours | Salvince Tours and Travel" description="Tanzania safaris and Zanzibar day trips planned by our Kampala team: Serengeti, Stone Town, Prison Island, Mnemba snorkelling and spice tours. Free tailored quotes." schema={[breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Tanzania" title="Tanzania safaris and Zanzibar excursions" lead="Add the Serengeti or a few days on Zanzibar's beaches to your Uganda gorilla trip, or plan Tanzania on its own." />
+  {safaris.length > 0 && <section class="section"><div class="wrap"><h2>Tanzania safaris</h2><div class="grid grid-3">{safaris.map((t) => <TourCard tour={t} />)}</div></div></section>}
+  <section class="section section--bone"><div class="wrap"><h2>Zanzibar excursions</h2><div class="grid grid-3">{excursions.map((t) => <TourCard tour={t} />)}</div></div></section>
+  <section class="section"><div class="wrap" style="max-width:820px"><InquiryForm tour="Custom trip" /></div></section>
+</Base>

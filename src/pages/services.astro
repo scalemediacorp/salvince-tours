@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services/' }];
+const services = [
+  ['Private safaris', 'Tailor-made wildlife and primate safaris across Uganda, Kenya and Tanzania, in your own vehicle with your own guide.'],
+  ['Gorilla and chimpanzee permits', 'We book Uganda Wildlife Authority permits for your dates and sector.'],
+  ['Airport transfers', 'Pick-up and drop-off at Entebbe International Airport and Kampala hotels.'],
+  ['Lodge and hotel bookings', 'Budget, mid-range and luxury stays, booked and confirmed in your name.'],
+  ['Car hire with driver', '4x4 safari vehicles with experienced driver-guides.'],
+  ['Zanzibar and beach extensions', 'Day trips and beach stays to finish your safari.'],
+];
+---
+<Base title="Safari Services: Permits, Transfers & Car Hire | Salvince Tours" description="Everything for your East Africa trip from one licensed Kampala operator: private safaris, gorilla permits, airport transfers, lodge bookings and 4x4 car hire with driver." schema={[breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Services" title="Everything your trip needs, from one local team" />
+  <section class="section"><div class="wrap grid grid-3">{services.map(([h, p]) => <div class="sv"><h2>{h}</h2><p>{p}</p></div>)}</div></section>
+  <CtaBand />
+</Base>
+<style>.sv { border-top: 3px solid var(--ochre-500); padding-top: 1rem; } .sv h2 { font-size: var(--step-1); }</style>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TourCard from '../components/TourCard.astro';
+import Faq from '../components/Faq.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { TOURS } from '../data/tours';
+import { breadcrumbs, faqPage } from '../lib/schema';
+const tours = TOURS.filter((t) => t.types.includes('gorilla')).sort((a, b) => a.days - b.days);
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Gorilla Trekking in Uganda', url: '/gorilla-trekking-uganda/' }];
+const faqs = [
+  { q: 'Where do you go gorilla trekking in Uganda?', a: 'Most treks are in Bwindi Impenetrable National Park, which has four trekking sectors: Buhoma, Ruhija, Rushaga and Nkuringo. A smaller number of permits are issued for Mgahinga Gorilla National Park.' },
+  { q: 'How long is a gorilla trek?', a: 'Finding the gorillas takes from 1 to 6 hours depending on where the family is that day. Once you reach them, you spend one hour with the group.' },
+  { q: 'What is the minimum age for gorilla trekking?', a: 'You must be 15 years or older on the day of the trek.' },
+];
+---
+<Base title="Gorilla Trekking in Uganda: Tours, Prices & Guide | Salvince" description="Everything you need to plan gorilla trekking in Uganda: Bwindi sectors, fitness, permits, best time to go, and private gorilla tours from $1,658 per person." schema={[breadcrumbs(crumbs), faqPage(faqs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Gorilla trekking" title="Gorilla trekking in Uganda" lead="Uganda is home to about half of the world's mountain gorillas. Our private gorilla tours start at $1,658 per person for 3 days, with the trekking permit included." />
+  <section class="section"><div class="wrap">
+    <h2>Gorilla trekking tours</h2>
+    <div class="grid grid-3">{tours.map((t) => <TourCard tour={t} />)}</div>
+  </div></section>
+  <section class="section section--bone"><div class="wrap prose">
+    <h2>Gorilla permits</h2>
+    <p>Every trekker needs a permit from the Uganda Wildlife Authority. We book it for you when you confirm your trip. Read our <a href="/gorilla-permits-uganda/">gorilla permit guide</a> for current prices and rules.</p>
+    <Faq faqs={faqs} />
+  </div></section>
+  <section class="section"><div class="wrap" style="max-width:820px"><InquiryForm tour={tours[0]?.title} /></div></section>
+</Base>

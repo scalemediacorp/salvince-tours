@@ -1,0 +1,115 @@
+old_url,new_url,action,group,current_title,note
+/,/,keep (200),core,Home - Salvince Tours and Travel,
+/tours/,/tours/,keep (200),core,Uganda Safari Tours & Gorilla Trekking,
+/attractions/,/attractions/,keep (200),core,Attractions - Salvince Tours and Travel,
+/kenya-safaris/,/kenya-safaris/,keep (200),core,Kenya Safari | Salvince Tours & Travel,
+/tanzania-safaris/,/tanzania-safaris/,keep (200),core,Tanzania Safaris - Salvince Tours and Travel,Keep URL but write real content (page is empty today)
+/about-us/,/about-us/,keep (200),core,Uganda Tour Operator | Salvince Tours,
+/contact-us/,/contact-us/,keep (200),core,Contact Us - Salvince Tours and Travel,
+/services/,/services/,keep (200),core,Services - Salvince Tours and Travel,
+/blog/,/blog/,keep (200),core,Blog - Salvince Tours and Travel,
+/3-days-bwindi-gorilla-tour/,/3-days-bwindi-gorilla-tour/,keep (200),uganda tour,3 Days Bwindi Gorilla Tour | Uganda,
+/3-days-queen-elizabeth-national-park-wildlife-safari/,/3-days-queen-elizabeth-national-park-wildlife-safari/,keep (200),park guide,3 Days Queen Elizabeth National Park Wildlife Safari - Salvince Tours and Travel,
+/3-days-kibale-chimps-safari/,/3-days-kibale-chimps-safari/,keep (200),uganda tour,3 Days Kibale Chimps Safari - Salvince Tours and Travel,
+/3-days-murchison-falls-safari/,/3-days-murchison-falls-safari/,keep (200),uganda tour,3 Days Murchison Falls Safari | Uganda,
+/4-days-kidepo-valley-fly-in-safari/,/4-days-kidepo-valley-fly-in-safari/,keep (200),uganda tour,4 Days Kidepo Valley Fly-in Safari - Salvince Tours and Travel,
+/5-days-gorilla-tracking-and-queen-elizabeth-uganda-safari/,/5-days-gorilla-tracking-and-queen-elizabeth-uganda-safari/,keep (200),uganda tour,Queen Elizabeth National Park Safari,
+/5-days-uganda-wilderness-and-chimpanzee-trekking-safari/,/5-days-uganda-wilderness-and-chimpanzee-trekking-safari/,keep (200),uganda tour,5 Days Uganda Wilderness and Chimpanzee Trekking Safari - Salvince Tours and Travel,
+/7-days-uganda-wildlife-safari/,/7-days-uganda-wildlife-safari/,keep (200),uganda tour,7 Days Uganda Wildlife Safari | Tour,
+/8-days-uganda-gorilla-and-wildlife-safari/,/8-days-uganda-gorilla-and-wildlife-safari/,keep (200),uganda tour,8 Days Uganda Gorilla and Wildlife Safari - Salvince Tours and Travel,
+/9-days-rwenzori-mountain-climbing-safari/,/9-days-rwenzori-mountain-climbing-safari/,keep (200),uganda tour,9 Days Rwenzori Mountain Climbing Safari - Salvince Tours and Travel,
+/10-days-uganda-safari-wildlife-gorillas-and-chimpanzee-trek/,/10-days-uganda-safari-wildlife-gorillas-and-chimpanzee-trek/,keep (200),uganda tour,"10 Days Uganda Safari - Wildlife, Gorillas and Chimpanzee Trek - Salvince Tours and Travel",
+/12-days-best-of-uganda-safari/,/12-days-best-of-uganda-safari/,keep (200),uganda tour,12 Days Best Of Uganda Safari - Salvince Tours and Travel,
+/14-days-uganda-favorites-safari/,/14-days-uganda-favorites-safari/,keep (200),uganda tour,14 Days Uganda Favorites Safari - Salvince Tours and Travel,
+/16-days-pearl-of-africa-safaris/,/16-days-pearl-of-africa-safaris/,keep (200),uganda tour,16 Days Pearl of Africa Safaris | Uganda,
+/21-days-uganda-comprehensive-safari/,/21-days-uganda-comprehensive-safari/,keep (200),uganda tour,21 Days Uganda Comprehensive Safari - Salvince Tours and Travel,
+/6-days-5-nights-kenya-classical/,/6-days-5-nights-kenya-classical/,keep (200),kenya tour,6 Days / 5 Nights kenya Classical - Salvince Tours and Travel,
+/7-days-6-nights-kenya-safari/,/7-days-6-nights-kenya-safari/,keep (200),kenya tour,7 Days / 6 Nights Kenya Safari - Salvince Tours and Travel,
+/8-days-7-nights-luxury-kenya-honeymoon/,/8-days-7-nights-luxury-kenya-honeymoon/,keep (200),kenya tour,8 DAYS / 7 NIGHTS LUXURY KENYA HONEYMOON - Salvince Tours and Travel,
+/8-days-7-nights-northern-kenya-safari-circuit/,/8-days-7-nights-northern-kenya-safari-circuit/,keep (200),kenya tour,8 Days / 7 Nights Northern Kenya Safari Circuit - Salvince Tours and Travel,
+/9-days-8-nights-kenya-bush-beach-safari/,/9-days-8-nights-kenya-bush-beach-safari/,keep (200),kenya tour,9 DAYS / 8 NIGHTS KENYA BUSH &BEACH SAFARI - Salvince Tours and Travel,
+/9-days-8-nights-samburu-classic-kenya-safari/,/9-days-8-nights-samburu-classic-kenya-safari/,keep (200),kenya tour,9 DAYS / 8 NIGHTS SAMBURU &CLASSIC KENYA SAFARI - Salvince Tours and Travel,
+/15-days-14-nights-kenya-tanzaniagrand-safari/,/15-days-14-nights-kenya-tanzaniagrand-safari/,keep (200),kenya tour,15 DAYS / 14 NIGHTS KENYA–TANZANIA GRAND SAFARI - Salvince Tours and Travel,Keep URL (typo in slug is harmless); fix title
+/bwindi-impenetrable-forest-national-park/,/bwindi-impenetrable-forest-national-park/,keep (200),park guide,Bwindi Impenetrable Forest National Park - Salvince Tours and Travel,
+/kibale-forest-national-park/,/kibale-forest-national-park/,keep (200),park guide,Kibale Forest National Park - Salvince Tours and Travel,
+/kidepo-valley-national-park/,/kidepo-valley-national-park/,keep (200),park guide,Kidepo Valley National Park - Salvince Tours and Travel,
+/lake-mburo-national-park/,/lake-mburo-national-park/,keep (200),park guide,Lake Mburo National Park - Salvince Tours and Travel,
+/mgahinga-gorilla-national-park/,/mgahinga-gorilla-national-park/,keep (200),park guide,Mgahinga Gorilla National Park - Salvince Tours and Travel,
+/mount-elgon-national-park/,/mount-elgon-national-park/,keep (200),park guide,Mount Elgon National Park - Salvince Tours and Travel,
+/murchison-falls-national-park/,/murchison-falls-national-park/,keep (200),park guide,Murchison Falls National Park - Salvince Tours and Travel,
+/queen-elizabeth-national-park/,/queen-elizabeth-national-park/,keep (200),park guide,Queen Elizabeth National Park - Salvince Tours and Travel,
+/rwenzori-mountains-national-park/,/rwenzori-mountains-national-park/,keep (200),park guide,Rwenzori Mountains National Park - Salvince Tours and Travel,
+/semuliki-national-park/,/semuliki-national-park/,keep (200),park guide,Semuliki National Park - Salvince Tours and Travel,
+/prison-island-tour-in-zanzibar/,/prison-island-tour-in-zanzibar/,keep (200),zanzibar excursion,Prison Island Tour In Zanzibar - Salvince Tours and Travel,
+/stone-town-tour-zanzibar/,/stone-town-tour-zanzibar/,keep (200),zanzibar excursion,Stone Town Tour Zanzibar - Salvince Tours and Travel,
+/spice-plantation-tour-in-zanzibar/,/spice-plantation-tour-in-zanzibar/,keep (200),zanzibar excursion,Spice Plantation Tour in Zanzibar - Salvince Tours and Travel,
+/dolphin-tour/,/dolphin-tour/,keep (200),zanzibar excursion,Dolphin Tour - Salvince Tours and Travel,
+/blue-safari-trip-zanzibar/,/blue-safari-trip-zanzibar/,keep (200),zanzibar excursion,Blue Safari Trip Zanzibar - Salvince Tours and Travel,
+/jozani-forest-tour-zanzibar/,/jozani-forest-tour-zanzibar/,keep (200),zanzibar excursion,Jozani Forest Tour Zanzibar - Salvince Tours and Travel,
+/local-fishing-zanzibar/,/local-fishing-zanzibar/,keep (200),zanzibar excursion,Local Fishing Zanzibar - Salvince Tours and Travel,
+/zanzibar-village-tour/,/zanzibar-village-tour/,keep (200),zanzibar excursion,Zanzibar Village Tour - Salvince Tours and Travel,
+/mnemba-atoll-trip/,/mnemba-atoll-trip/,keep (200),zanzibar excursion,Mnemba Atoll Trip - Salvince Tours and Travel,
+/sunset-dhow-cruise-zanzibar/,/sunset-dhow-cruise-zanzibar/,keep (200),zanzibar excursion,Sunset Dhow Cruise Zanzibar - Salvince Tours and Travel,
+/pemba-island-tour/,/pemba-island-tour/,keep (200),zanzibar excursion,Pemba Island Tour - Salvince Tours and Travel,
+/zanzibar-slave-tour/,/zanzibar-slave-tour/,keep (200),zanzibar excursion,Zanzibar Slave Tour - Salvince Tours and Travel,
+/full-day-north-coast-relaxation/,/full-day-north-coast-relaxation/,keep (200),zanzibar excursion,Full Day North Coast Relaxation - Salvince Tours and Travel,
+/nungwi-natural-aquarium-tour/,/nungwi-natural-aquarium-tour/,keep (200),zanzibar excursion,Nungwi Natural Aquarium Tour - Salvince Tours and Travel,
+/mafia-island/,/mafia-island/,keep (200),zanzibar excursion,Mafia Island - Salvince Tours and Travel,
+/blue-lagoon-snorkeling/,/blue-lagoon-snorkeling/,keep (200),zanzibar excursion,Blue Lagoon Snorkeling - Salvince Tours and Travel,
+/2023/04/07/birding-paradise-ugandas-best-birdwatching-destinations/,/blog/birding-paradise-ugandas-best-birdwatching-destinations/,301,blog post,Birding Paradise: Uganda's Best Birdwatching Destinations - Salvince Tours and Travel,Undated blog URL
+/2023/04/07/discover-ugandas-cultural-safaris-people-traditions-and-history/,/blog/discover-ugandas-cultural-safaris-people-traditions-and-history/,301,blog post,"Discover Uganda’s Cultural Safaris: People, Traditions, and History - Salvince Tours and Travel",Undated blog URL
+/2023/08/07/luxury-vs-budget-comparing-uganda-safari-experiences/,/blog/luxury-vs-budget-comparing-uganda-safari-experiences/,301,blog post,Luxury Uganda Safari | Expert Guide,Undated blog URL
+/2024/08/11/gorilla-trekking-in-uganda-what-to-expect-and-how-to-prepare/,/blog/gorilla-trekking-in-uganda-what-to-expect-and-how-to-prepare/,301,blog post,Gorilla Trekking in Uganda: What to Expect and How to Prepare - Salvince Tours and Travel,Undated blog URL
+/2024/09/23/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/,/blog/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/,301,blog post,"A Guide to Uganda’s Adventure Safaris: Rafting, Hiking, and Mountain Climbing - Salvince Tours and Travel",Undated blog URL
+/2024/09/23/chimpanzee-tracking-in-uganda-an-unforgettable-experience/,/blog/chimpanzee-tracking-in-uganda-an-unforgettable-experience/,301,blog post,Chimpanzee Tracking in Uganda: An Unforgettable Experience - Salvince Tours and Travel,Undated blog URL
+/2026/02/26/top-5-places-to-visit-in-uganda-2026-travel-guide/,/blog/top-5-places-to-visit-in-uganda-2026-travel-guide/,301,blog post,Top Places to Visit in Uganda (2026 Travel Guide) - Salvince Tours and Travel,Undated blog URL
+/2026/09/03/unveiling-ugandas-wild-wonders-how-to-experience-the-best-national-parks-in-two-weeks-with-salvince-tours/,/blog/unveiling-ugandas-wild-wonders-how-to-experience-the-best-national-parks-in-two-weeks-with-salvince-tours/,301,blog post,Experience Uganda: Best 2-Week Safari Tour,Undated blog URL
+/sample-page/,/blog/,301,redirect,,junk
+/search-page/,/tours/,301,redirect,,junk
+/prices/,/tours/,301,redirect,,thin page
+/packages-preview-layout/,/tours/,301,redirect,,theme demo
+/destinations-preview-layout/,/attractions/,301,redirect,,theme demo
+/shop/,/tours/,301,redirect,,woocommerce junk
+/shop-2/,/tours/,301,redirect,,woocommerce junk
+/cart/,/tours/,301,redirect,,woocommerce junk
+/cart-2/,/tours/,301,redirect,,woocommerce junk
+/checkout/,/contact-us/,301,redirect,,woocommerce junk
+/checkout-2/,/contact-us/,301,redirect,,woocommerce junk
+/my-account/,/,301,redirect,,woocommerce junk
+/my-account-2/,/,301,redirect,,woocommerce junk
+/category/travel-agency/,/blog/,301,redirect,,archive
+/category/travel-blog/,/blog/,301,redirect,,archive
+/tag/tour-operator/,/blog/,301,redirect,,archive
+/tag/travel-agency/,/blog/,301,redirect,,archive
+/author/ntonji_admin/,/blog/,301,redirect,,archive
+/author/site-admin/,/blog/,301,redirect,,archive
+/9-days-rwenzori-mountain-climbing-safari-2/,/9-days-rwenzori-mountain-climbing-safari/,301,redirect,,broken internal link (404 today)
+/about,/about-us/,301,redirect,,short alias (WP redirects today)
+/contact,/contact-us/,301,redirect,,short alias
+/destinations,/attractions/,301,redirect,,short alias
+/home/,/,301,redirect,,alias
+/wp-content/Accreditations/certificate-of-registration (1).pdf,/accreditations/certificate-of-registration.pdf,301,redirect,,licence PDF
+/wp-content/Accreditations/Salvince Tours and Travel- Licensing Certificate.pdf,/accreditations/utb-tourism-operating-licence.pdf,301,redirect,,licence PDF
+/feed/,/blog/,301,redirect,,WP feed
+/wp-login.php,/,301,redirect,,WP admin (stop bots)
+/wp-admin/,/,301,redirect,,WP admin
+/tours/white-water-rafting-jinja-nile/,/blog/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/jinja-river-nile-white-water-rafting/,/blog/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/uganda-gorilla-and-wildlife-safari/,/8-days-uganda-gorilla-and-wildlife-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/uganda-wildlife-safari-2/,/7-days-uganda-wildlife-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/gorilla-trekking-safari-2/,/3-days-bwindi-gorilla-tour/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/gorilla-trekking-safari/,/3-days-bwindi-gorilla-tour/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/gorilla-uganda-safaris/,/3-days-bwindi-gorilla-tour/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/rwenzori-mountain-trekking-safari/,/9-days-rwenzori-mountain-climbing-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/queen-elizabeth-uganda-safari/,/3-days-queen-elizabeth-national-park-wildlife-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/kibale-primate-trek-safari/,/3-days-kibale-chimps-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/kibale-chimpanzee-trek-safari-2/,/3-days-kibale-chimps-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/uganda-wilderness-safari/,/5-days-uganda-wilderness-and-chimpanzee-trekking-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/uganda-safaris/,/tours/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/rhino-tracking-ziwa/,/tours/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/murchison-falls-uganda-safari-3/,/3-days-murchison-falls-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/kidepo-valley-park-safari/,/4-days-kidepo-valley-fly-in-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/gorilla-trekking-and-wildlife-uganda-safari/,/5-days-gorilla-tracking-and-queen-elizabeth-uganda-safari/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/birding-uganda-safaris-2/,/blog/birding-paradise-ugandas-best-birdwatching-destinations/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+/tours/big-five-uganda-safaris/,/tours/,301,old tour URL,,"Old /tours/ slug, now an image attachment"
+"/index.php?w=* , /doc2.php , /xmlrpc.php",(none),410,spam,,Hack URLs: return 410 Gone

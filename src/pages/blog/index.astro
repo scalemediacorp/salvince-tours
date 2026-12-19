@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { breadcrumbs } from '../../lib/schema';
+const posts = (await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft)).sort((a, b) => +b.data.published - +a.data.published);
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog/' }];
+---
+<Base title="Uganda Safari & Gorilla Trekking Blog | Salvince Tours" description="Practical guides to gorilla trekking, Uganda's national parks, permits, costs and the best time to travel, written by our Kampala safari team." schema={[breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Blog" title="Safari guides from our team in Kampala" />
+  <section class="section"><div class="wrap">
+    {posts.length === 0 && <p>New guides are on the way.</p>}
+    <ul class="posts">{posts.map((p) => (
+      <li><a href={`/blog/${p.id}/`}><h2>{p.data.title}</h2></a><p>{p.data.description}</p><time datetime={p.data.published.toISOString()}>{p.data.published.toLocaleDateString('en-GB', { dateStyle: 'long' })}</time></li>
+    ))}</ul>
+  </div></section>
+</Base>
+<style>
+  .posts { list-style: none; padding: 0; display: grid; gap: 2rem; max-width: 760px; }
+  .posts h2 { font-size: var(--step-1); margin-bottom: .3rem; } .posts a { text-decoration: none; }
+  .posts p { color: var(--ink-2); margin-bottom: .3rem; } .posts time { font-size: var(--step--1); color: var(--ochre-600); }
+</style>

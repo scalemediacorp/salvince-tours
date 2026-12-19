@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TourList from '../components/TourList.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { toursFor } from '../data/tours';
+import { breadcrumbs } from '../lib/schema';
+const tours = toursFor('kenya');
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Kenya Safaris', url: '/kenya-safaris/' }];
+---
+<Base title="Kenya Safari Tours from Uganda | Salvince Tours and Travel" description="Private Kenya safaris planned by our Kampala team, on their own or combined with gorilla trekking in Uganda. Tell us your dates for a free tailored quote." schema={[breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Kenya" title="Kenya safaris" lead="We plan private Kenya safaris, on their own or combined with a gorilla trek in Uganda. Tell us your dates and we will send a tailored itinerary." />
+  <section class="section"><div class="wrap">
+    {tours.length ? <TourList tours={tours} /> : <div style="max-width:760px"><InquiryForm tour="Custom trip" /></div>}
+  </div></section>
+</Base>

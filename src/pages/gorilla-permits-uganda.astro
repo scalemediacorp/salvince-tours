@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Gorilla Trekking', url: '/gorilla-trekking-uganda/' }, { name: 'Gorilla Permits', url: '/gorilla-permits-uganda/' }];
+// TODO(Vincent): confirm the current 2027 UWA tariff before launch. Sources conflict ($600 / $800 / $1,000).
+---
+<Base title="Uganda Gorilla Permit Price 2027: Cost & How to Book | Salvince" description="How much a Uganda gorilla permit costs in 2027, how to book one, the rules on the day and how far ahead to plan. Updated by a licensed Kampala operator." schema={[breadcrumbs(crumbs)]} noindex>
+  <PageHero crumbs={crumbs} eyebrow="Permit guide" title="Uganda gorilla permits in 2027" lead="Price, booking and rules, checked against the Uganda Wildlife Authority tariff." />
+  <section class="section"><div class="wrap prose">
+    <p><strong>Draft:</strong> this page stays out of Google (noindex) until Vincent confirms the current UWA permit price.</p>
+    <h2>How to book a permit</h2>
+    <p>Permits are issued by the Uganda Wildlife Authority for a specific date and sector. We book them for you when you confirm your trip, and send you the permit in your name.</p>
+    <InquiryForm compact />
+  </div></section>
+</Base>

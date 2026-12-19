@@ -1,0 +1,19 @@
+---
+// Root-level legacy URLs: tours, Zanzibar excursions and park guides all live
+// at /<slug>/ on the old WordPress site, so they stay there.
+import TourPage from '../components/TourPage.astro';
+import ParkPage from '../components/ParkPage.astro';
+import { TOURS } from '../data/tours';
+import { PARKS } from '../data/parks';
+
+export function getStaticPaths() {
+  const slugs = new Set<string>();
+  const add = (slug: string) => { if (slugs.has(slug)) throw new Error(`Duplicate root slug: ${slug}`); slugs.add(slug); return slug; };
+  return [
+    ...TOURS.map((tour) => ({ params: { slug: add(tour.slug) }, props: { tour } })),
+    ...PARKS.map((park) => ({ params: { slug: add(park.slug) }, props: { park } })),
+  ];
+}
+const { tour, park } = Astro.props as any;
+---
+{tour ? <TourPage tour={tour} /> : <ParkPage park={park} />}

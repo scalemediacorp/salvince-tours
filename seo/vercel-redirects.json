@@ -1,0 +1,285 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/2023/04/07/birding-paradise-ugandas-best-birdwatching-destinations/",
+      "destination": "/blog/birding-paradise-ugandas-best-birdwatching-destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/2023/04/07/discover-ugandas-cultural-safaris-people-traditions-and-history/",
+      "destination": "/blog/discover-ugandas-cultural-safaris-people-traditions-and-history/",
+      "permanent": true
+    },
+    {
+      "source": "/2023/08/07/luxury-vs-budget-comparing-uganda-safari-experiences/",
+      "destination": "/blog/luxury-vs-budget-comparing-uganda-safari-experiences/",
+      "permanent": true
+    },
+    {
+      "source": "/2024/08/11/gorilla-trekking-in-uganda-what-to-expect-and-how-to-prepare/",
+      "destination": "/blog/gorilla-trekking-in-uganda-what-to-expect-and-how-to-prepare/",
+      "permanent": true
+    },
+    {
+      "source": "/2024/09/23/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/",
+      "destination": "/blog/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/",
+      "permanent": true
+    },
+    {
+      "source": "/2024/09/23/chimpanzee-tracking-in-uganda-an-unforgettable-experience/",
+      "destination": "/blog/chimpanzee-tracking-in-uganda-an-unforgettable-experience/",
+      "permanent": true
+    },
+    {
+      "source": "/2026/02/26/top-5-places-to-visit-in-uganda-2026-travel-guide/",
+      "destination": "/blog/top-5-places-to-visit-in-uganda-2026-travel-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/2026/09/03/unveiling-ugandas-wild-wonders-how-to-experience-the-best-national-parks-in-two-weeks-with-salvince-tours/",
+      "destination": "/blog/unveiling-ugandas-wild-wonders-how-to-experience-the-best-national-parks-in-two-weeks-with-salvince-tours/",
+      "permanent": true
+    },
+    {
+      "source": "/sample-page/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/search-page/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/prices/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/packages-preview-layout/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/destinations-preview-layout/",
+      "destination": "/attractions/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/shop-2/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/cart/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/cart-2/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/checkout-2/",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/my-account/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/my-account-2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/travel-agency/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/category/travel-blog/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/tour-operator/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/travel-agency/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/ntonji_admin/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/author/site-admin/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/9-days-rwenzori-mountain-climbing-safari-2/",
+      "destination": "/9-days-rwenzori-mountain-climbing-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact-us/",
+      "permanent": true
+    },
+    {
+      "source": "/destinations",
+      "destination": "/attractions/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/Accreditations/certificate-of-registration%20\\(1\\).pdf",
+      "destination": "/accreditations/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/Accreditations/Salvince%20Tours%20and%20Travel-%20Licensing%20Certificate.pdf",
+      "destination": "/accreditations/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-admin/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/white-water-rafting-jinja-nile/",
+      "destination": "/blog/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/jinja-river-nile-white-water-rafting/",
+      "destination": "/blog/a-guide-to-ugandas-adventure-safaris-rafting-hiking-and-mountain-climbing/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/uganda-gorilla-and-wildlife-safari/",
+      "destination": "/8-days-uganda-gorilla-and-wildlife-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/uganda-wildlife-safari-2/",
+      "destination": "/7-days-uganda-wildlife-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/gorilla-trekking-safari-2/",
+      "destination": "/3-days-bwindi-gorilla-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/gorilla-trekking-safari/",
+      "destination": "/3-days-bwindi-gorilla-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/gorilla-uganda-safaris/",
+      "destination": "/3-days-bwindi-gorilla-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/rwenzori-mountain-trekking-safari/",
+      "destination": "/9-days-rwenzori-mountain-climbing-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/queen-elizabeth-uganda-safari/",
+      "destination": "/3-days-queen-elizabeth-national-park-wildlife-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/kibale-primate-trek-safari/",
+      "destination": "/3-days-kibale-chimps-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/kibale-chimpanzee-trek-safari-2/",
+      "destination": "/3-days-kibale-chimps-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/uganda-wilderness-safari/",
+      "destination": "/5-days-uganda-wilderness-and-chimpanzee-trekking-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/uganda-safaris/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/rhino-tracking-ziwa/",
+      "destination": "/tours/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/murchison-falls-uganda-safari-3/",
+      "destination": "/3-days-murchison-falls-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/kidepo-valley-park-safari/",
+      "destination": "/4-days-kidepo-valley-fly-in-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/gorilla-trekking-and-wildlife-uganda-safari/",
+      "destination": "/5-days-gorilla-tracking-and-queen-elizabeth-uganda-safari/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/birding-uganda-safaris-2/",
+      "destination": "/blog/birding-paradise-ugandas-best-birdwatching-destinations/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/big-five-uganda-safaris/",
+      "destination": "/tours/",
+      "permanent": true
+    }
+  ]
+}

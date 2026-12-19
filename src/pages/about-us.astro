@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'About Us', url: '/about-us/' }];
+---
+<Base title="About Salvince Tours and Travel | Licensed Uganda Tour Operator" description="Meet Salvince Tours and Travel, a UTB-licensed tour operator in Kampala. Our story, our guides and the languages we speak: English, French, Spanish and German." schema={[breadcrumbs(crumbs), { '@type': 'AboutPage', name: 'About Salvince Tours and Travel' }]}>
+  <PageHero crumbs={crumbs} eyebrow="About us" title="A Kampala team that knows every road to the forest" lead={SITE.description} />
+  <section class="section"><div class="wrap prose">
+    <h2>Our story</h2>
+    <p>[Vincent's story, photo and why he started Salvince. To be written with Vincent.]</p>
+    <h2>Our guides</h2>
+    <p>[Guide names, years of experience and languages: {SITE.languages.join(', ')}.]</p>
+    <h2>Licensed and registered</h2>
+    <p>We are a {SITE.license}. See our <a href="/accreditations/">licence and registration documents</a>.</p>
+  </div></section>
+  <CtaBand />
+</Base>

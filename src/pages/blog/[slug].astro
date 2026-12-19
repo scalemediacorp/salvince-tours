@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TourCard from '../../components/TourCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TOURS } from '../../data/tours';
+import { SITE } from '../../data/site';
+import { breadcrumbs } from '../../lib/schema';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => import.meta.env.DEV || !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const url = `/blog/${post.id}/`;
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Blog', url: '/blog/' }, { name: d.title, url }];
+const tour = TOURS.find((t) => t.slug === d.relatedTour);
+const article = {
+  '@type': 'BlogPosting', headline: d.title, description: d.description, url: SITE.url + url,
+  datePublished: d.published.toISOString(), dateModified: (d.updated ?? d.published).toISOString(),
+  author: { '@type': 'Person', name: d.author }, publisher: { '@id': `${SITE.url}/#organization` },
+  mainEntityOfPage: SITE.url + url,
+};
+---
+<Base title={d.metaTitle ?? `${d.title} | Salvince Tours`} description={d.description} type="article" schema={[article, breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} title={d.title}>
+    <p class="by">By {d.author} · Updated <time datetime={(d.updated ?? d.published).toISOString()}>{(d.updated ?? d.published).toLocaleDateString('en-GB', { dateStyle: 'long' })}</time></p>
+  </PageHero>
+  <section class="section"><div class="wrap prose"><Content /></div></section>
+  {tour && <section class="section section--bone"><div class="wrap" style="max-width:420px"><p class="eyebrow">Take the trip</p><TourCard tour={tour} /></div></section>}
+  <CtaBand />
+</Base>
+<style>.by { color: var(--ink-2); font-size: var(--step--1); }</style>

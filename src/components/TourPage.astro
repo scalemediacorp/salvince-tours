@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import TourCard from '../components/TourCard.astro';
+import { TOURS, type Tour, fmtUSD } from '../data/tours';
+import { parkByName, parkUrl } from '../data/parks';
+import { waLink } from '../data/site';
+import { touristTrip, breadcrumbs, faqPage } from '../lib/schema';
+
+const { tour: t } = Astro.props as { tour: Tour };
+const countryHub = { uganda: ['Uganda Safaris', '/tours/'], kenya: ['Kenya Safaris', '/kenya-safaris/'], tanzania: ['Tanzania and Zanzibar', '/tanzania-safaris/'] }[t.country];
+const crumbs = [{ name: 'Home', url: '/' }, { name: countryHub[0], url: countryHub[1] }, { name: t.title, url: `/${t.slug}/` }];
+const related = TOURS.filter((x) => x.slug !== t.slug && x.country === t.country)
+  .map((x) => ({ x, score: x.types.filter((ty) => t.types.includes(ty)).length * 10 - Math.abs(x.days - t.days) }))
+  .sort((a, b) => b.score - a.score).slice(0, 2).map((r) => r.x);
+const parks = t.parks.map((p) => parkByName(p)).filter(Boolean);
+const permitLine = t.permit === 'gorilla'
+  ? 'The gorilla trekking permit (one per person) is included in this price.'
+  : t.permit === 'chimpanzee'
+  ? 'The chimpanzee tracking permit is included in this price.'
+  : '';
+const included = t.permit === 'chimpanzee' && !t.included.some((i) => /chimp/i.test(i)) ? ['Chimpanzee tracking permit (one per person)', ...t.included] : t.included;
+const priceText = t.priceFrom ? `${fmtUSD(t.priceFrom)} per person` : 'a quote tailored to your group';
+const waText = `Hello Salvince, I am interested in the ${t.title}. Can you send me availability and a quote?`;
+const updated = new Date(t.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={t.metaTitle} description={t.metaDescription} waText={waText}
+  schema={[touristTrip(t), breadcrumbs(crumbs), ...(t.faqs.length ? [faqPage(t.faqs)] : [])]}>
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <h1>{t.title}</h1>
+        <p class="hero__facts">
+          <span>{t.kind === 'excursion' ? 'Day trip' : `${t.days} days, ${t.nights} nights`}</span>
+          <span>{t.parks.map((p) => p.replace(' National Park', '')).join(' · ')}</span>
+          <span>Private tour from {t.start}</span>
+        </p>
+        <p class="lead">
+          {t.kind === 'excursion'
+            ? <>The {t.title} costs <strong>{priceText}</strong>, including hotel pick-up, a local guide and entrance fees. {t.summary}</>
+            : <>The {t.title} costs <strong>{priceText}</strong>, including private 4x4 transport, a driver-guide, {t.nights} nights' accommodation with meals and park fees. {permitLine} {t.summary}</>}
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#book">Check dates and price</a>
+          <a class="btn btn--wa" href={waLink(waText)} rel="noopener" data-track="whatsapp_click">Ask on WhatsApp</a>
+        </div>
+      </div>
+      <div class="ph hero__img" role="img" aria-label={`Photo placeholder: ${t.parks[0]}`}>Photo: {t.parks[0]} (Vincent's own photos to come)</div>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <article class="prose">
+      <h2 id="overview">Overview</h2>
+      {t.summary && <p>{t.summary}</p>}
+      {t.overviewHtml && <div set:html={t.overviewHtml} />}
+      {t.highlights.length > 0 && <ul class="ticklist">{t.highlights.map((h) => <li>{h}</li>)}</ul>}
+
+      <h2 id="price">Price and what's included</h2>
+      <p>{t.priceFrom ? <>From <strong>{fmtUSD(t.priceFrom)} per person</strong>, based on a private trip. </> : <>Priced on request. </>}{permitLine} Prices fall per person as your group grows.</p>
+      {t.priceTable && (
+        <table class="ptable">
+          <thead><tr><th scope="col">Per person (USD)</th>{t.priceTable.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{t.priceTable.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      )}
+      <div class="incl">
+        <div><h3>Included</h3><ul class="ticklist">{included.map((i) => <li>{i}</li>)}</ul></div>
+        <div><h3>Not included</h3><ul class="ticklist crosslist">{t.excluded.map((i) => <li>{i}</li>)}</ul></div>
+      </div>
+      <p class="updated">Prices last updated {updated}.</p>
+
+      <h2 id="itinerary">Day-by-day itinerary</h2>
+      {t.itinerary.length ? (
+        <ol class="days">
+          {t.itinerary.map((d) => (
+            <li>
+              <h3><span>{d.day}</span> {d.title}</h3>
+              <p>{d.body}</p>
+              {(d.stay || d.meals) && <p class="days__meta">{d.stay && <>Overnight: {d.stay}</>}{d.stay && d.meals && ' · '}{d.meals && <>Meals: {d.meals}</>}</p>}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p>We will send the full day-by-day plan with your quote, adjusted to your arrival time and pace.</p>
+      )}
+
+      <h2 id="accommodation">Accommodation</h2>
+      <p>{t.accommodation ?? `${t.nights} nights in comfortable mid-range lodges, full board. Budget and luxury options are available; tell us your preference in the form below.`}</p>
+
+      <h2 id="best-time">Best time to go</h2>
+      <p>{t.bestTime ?? 'This safari runs all year. The drier months, June to September and December to February, are best for game viewing and are the busiest. The wetter months bring lower lodge rates and fewer vehicles.'}</p>
+
+      {parks.length > 0 && (
+        <p>Learn more about {parks.map((p, i) => <>{i > 0 && (i === parks.length - 1 ? ' and ' : ', ')}<a href={parkUrl(p!)}>{p!.name}</a></>)}.</p>
+      )}
+
+      <Faq faqs={t.faqs} title="FAQs" />
+
+      <h2 id="book">Book this tour</h2>
+      <p>Send your dates and group size. We confirm availability (and permits, where needed) and reply with a quote within 24 hours.</p>
+      <InquiryForm tour={t.title} compact />
+    </article>
+
+    <aside class="side">
+      <div class="side__box">
+        <p class="side__price">{t.priceFrom ? <>From <strong>{fmtUSD(t.priceFrom)}</strong><small>per person</small></> : <strong>Price on request</strong>}</p>
+        <ul>
+          <li>{t.kind === 'excursion' ? 'Day trip' : `${t.days} days / ${t.nights} nights`}</li>
+          <li>Starts: {t.start}</li>
+          <li>Private vehicle and guide</li>
+          {t.groupSize && <li>Group size: {t.groupSize}</li>}
+          {t.permit && <li>{t.permit === 'gorilla' ? 'Gorilla' : 'Chimp'} permit included</li>}
+        </ul>
+        <a class="btn btn--primary" href="#book">Get a quote</a>
+        <a class="btn btn--wa" href={waLink(waText)} rel="noopener" data-track="whatsapp_click">WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section section--bone">
+      <div class="wrap">
+        <h2>Similar safaris</h2>
+        <div class="grid grid-3">{related.map((r) => <TourCard tour={r} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .hero { background: var(--bone); padding-block: 2rem 3rem; }
+  .hero__in { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 960px) { .hero__in { grid-template-columns: 1.15fr 1fr; } }
+  .hero__img { aspect-ratio: 4 / 3; border-radius: var(--radius); }
+  .hero__facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .hero__facts span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .8rem; font-size: var(--step--1); font-weight: 600; color: var(--forest-800); }
+  .hero__cta { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .layout { display: grid; gap: 3rem; padding-block: 3rem; }
+  @media (min-width: 1040px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; } }
+  .side__box { position: sticky; top: 110px; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; background: #fff; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .75rem; }
+  .side__box ul { padding-left: 1.1rem; margin: 0; color: var(--ink-2); font-size: .95rem; }
+  .side__price { margin: 0; } .side__price strong { font-family: var(--font-display); font-size: 2rem; color: var(--forest-900); display: block; }
+  .side__price small { color: var(--ink-2); }
+  .side .btn { justify-content: center; }
+  @media (max-width: 1039px) { .side { display: none; } }
+  .incl { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .updated { font-size: var(--step--1); color: var(--ink-2); }
+  .ptable { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: .95rem; }
+  .ptable th, .ptable td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); text-align: left; }
+  .ptable thead th { background: var(--forest-800); color: var(--bone); }
+  .days { list-style: none; padding: 0; border-left: 2px solid var(--ochre-500); margin-left: .5rem; }
+  .days li { padding: 0 0 1.5rem 1.5rem; position: relative; }
+  .days li::before { content: ''; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--ochre-500); }
+  .days h3 { margin: 0 0 .4rem; } .days h3 span { color: var(--ochre-600); }
+  .days__meta { font-size: var(--step--1); color: var(--ink-2); }
+</style>

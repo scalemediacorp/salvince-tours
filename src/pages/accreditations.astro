@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'About Us', url: '/about-us/' }, { name: 'Accreditations', url: '/accreditations/' }];
+// The PDFs on the old site are empty (0 bytes). When Vincent sends scans, put them in
+// public/accreditations/ and list them here; old PDF URLs 301 to this page.
+const docs: { name: string; file: string }[] = [];
+---
+<Base title="Licences and Accreditations | Salvince Tours and Travel" description="Salvince Tours and Travel's Uganda Tourism Board tour operating licence and business registration certificate, available to download." schema={[breadcrumbs(crumbs)]}>
+  <PageHero crumbs={crumbs} eyebrow="Trust" title="Licences and accreditations" lead="Book with confidence. These are our official licence and registration documents." />
+  <section class="section"><div class="wrap prose"><ul class="ticklist"><li>Uganda Tourism Board (UTB) tour operating licence</li><li>Certificate of business registration</li></ul>
+    {docs.length > 0 ? <ul>{docs.map((d) => <li><a href={d.file}>{d.name} (PDF)</a></li>)}</ul> : <p>Copies are available on request: <a href="/contact-us/">contact us</a>.</p>}<p>[UTB licence number to be added.]</p></div></section>
+</Base>

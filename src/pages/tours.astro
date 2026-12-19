@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TourList from '../components/TourList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { toursFor } from '../data/tours';
+import { breadcrumbs } from '../lib/schema';
+const tours = toursFor('uganda').sort((a, b) => a.days - b.days);
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Uganda Safaris', url: '/tours/' }];
+const itemList = { '@type': 'ItemList', itemListElement: tours.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://salvincetoursandtravel.com/${t.slug}/`, name: t.title })) };
+---
+<Base title="Uganda Safari Packages 2027: 3 to 16 Days from $800 | Salvince" description="Compare private Uganda safari packages from 3 to 16 days: gorilla trekking, chimpanzee tracking and wildlife safaris from $800 per person. Free tailored quotes." schema={[breadcrumbs(crumbs), itemList]}>
+  <PageHero crumbs={crumbs} eyebrow="Uganda Safaris" title="Uganda safari packages" lead={`${tours.length} private safaris from 3 to 16 days. Every trip has its own vehicle and guide, and every date and lodge can be changed to suit you.`} />
+  <section class="section"><div class="wrap"><TourList tours={tours} /></div></section>
+  <CtaBand title="Can't find the right trip?" text="Most of our guests change something. Tell us what you want to see and how long you have, and we will build the itinerary." />
+</Base>

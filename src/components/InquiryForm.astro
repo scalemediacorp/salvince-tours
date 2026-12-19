@@ -1,0 +1,112 @@
+---
+import { TOURS } from '../data/tours';
+interface Props { tour?: string; compact?: boolean; id?: string }
+const { tour = '', compact = false, id = 'inquiry' } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+---
+<form class:list={['iq', { 'iq--compact': compact }]} id={id} method="post" action="/api/inquiry/" novalidate>
+  <p class="iq__h">Get a free, tailor-made quote</p>
+  <p class="iq__sub">Tell us your dates and group. A Salvince safari planner replies within 24 hours, with no obligation.</p>
+  <div class="iq__grid">
+    <label>Full name<input name="name" autocomplete="name" required /></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+    <label>WhatsApp or phone (with country code)<input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" /></label>
+    <label>Country of residence<input name="country" autocomplete="country-name" /></label>
+    <label>Safari you are interested in
+      <select name="tour">
+        <option value="">Not sure yet, help me choose</option>
+        {TOURS.map((t) => <option value={t.title} selected={t.title === tour}>{t.title}</option>)}
+        <option value="Custom trip">Custom trip</option>
+      </select>
+    </label>
+    <label>Arrival date (approx.)<input name="date" type="date" min={today} /></label>
+    <label>Adults<input name="adults" type="number" min="1" value="2" inputmode="numeric" /></label>
+    <label>Children<input name="children" type="number" min="0" value="0" inputmode="numeric" /></label>
+    <label class="iq__full">Budget per person (USD)
+      <select name="budget">
+        <option value="">Select</option>
+        <option>Under $1,500</option><option>$1,500 to $3,000</option><option>$3,000 to $5,000</option><option>Over $5,000</option>
+      </select>
+    </label>
+    <label class="iq__full">Anything else? (lodge style, special interests, flexibility)<textarea name="message" rows={compact ? 3 : 4}></textarea></label>
+    <label class="iq__hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="iq__actions">
+    <button class="btn btn--primary" type="submit">Send my request</button>
+    <button class="btn btn--wa" type="button" data-wa>Send on WhatsApp instead</button>
+  </div>
+  <p class="iq__status" role="status" aria-live="polite"></p>
+  <p class="iq__fine">We only use your details to plan your trip. No spam, ever.</p>
+</form>
+<style>
+  .iq { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); box-shadow: var(--shadow); }
+  .iq__h { font-family: var(--font-display); font-size: var(--step-2); color: var(--forest-900); margin-bottom: .25rem; font-weight: 600; }
+  .iq__sub { color: var(--ink-2); font-size: .95rem; }
+  .iq__grid { display: grid; gap: .9rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .iq--compact .iq__grid { grid-template-columns: 1fr 1fr; }
+  .iq__full { grid-column: 1 / -1; }
+  .iq label { display: flex; flex-direction: column; gap: .3rem; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
+  .iq input, .iq select, .iq textarea { font: inherit; font-weight: 400; color: var(--ink); padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); width: 100%; }
+  .iq input:focus, .iq select:focus, .iq textarea:focus { outline: 2px solid var(--forest-600); border-color: transparent; }
+  .iq [aria-invalid='true'] { border-color: #b3261e; }
+  .iq__hp { position: absolute; left: -9999px; }
+  .iq__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+  .iq__status { margin: .75rem 0 0; font-weight: 600; }
+  .iq__fine { font-size: .8rem; color: var(--ink-2); margin: .5rem 0 0; }
+  @media (max-width: 520px) { .iq--compact .iq__grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  import { readAttribution, track } from '../lib/attribution';
+  import { SITE } from '../data/site';
+
+  const toText = (d: Record<string, string>) =>
+    [
+      'Hello Salvince, I would like a safari quote.',
+      d.tour && `Safari: ${d.tour}`,
+      d.date && `Arrival: ${d.date}`,
+      `Group: ${d.adults || '?'} adults, ${d.children || 0} children`,
+      d.budget && `Budget: ${d.budget} pp`,
+      d.name && `Name: ${d.name}`,
+      d.country && `From: ${d.country}`,
+      d.message,
+    ].filter(Boolean).join('\n');
+
+  document.querySelectorAll<HTMLFormElement>('form.iq').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.iq__status')!;
+    const data = () => Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const openWa = () => {
+      track('whatsapp_click', { page: location.pathname, from: 'form' });
+      window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(toText(data()))}`, '_blank', 'noopener');
+    };
+    form.querySelector('[data-wa]')?.addEventListener('click', openWa);
+    let started = false;
+    form.addEventListener('input', () => { if (!started) { started = true; track('form_start', { page: location.pathname }); } }, { once: true });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const req = ['name', 'email'] as const;
+      let bad = false;
+      for (const n of req) {
+        const el = form.elements.namedItem(n) as HTMLInputElement;
+        const ok = el.value.trim() && el.checkValidity();
+        el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        if (!ok) bad = true;
+      }
+      if (bad) { status.textContent = 'Please add your name and a valid email.'; return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true; status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...data(), page: location.pathname, attribution: readAttribution() }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        track('generate_lead', { page: location.pathname, tour: data().tour });
+        location.href = '/thank-you/';
+      } catch {
+        btn.disabled = false;
+        status.innerHTML = 'We could not send this right now. Please tap "Send on WhatsApp instead" or email <a href="mailto:' + SITE.email + '">' + SITE.email + '</a>.';
+      }
+    });
+  });
+</script>

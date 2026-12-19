@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { SITE, waLink } from '../data/site';
+import { breadcrumbs } from '../lib/schema';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact Us', url: '/contact-us/' }];
+---
+<Base title="Contact Salvince Tours | Free Uganda Safari Quote" description="Ask for a free, tailored Uganda safari or gorilla trekking quote. Call +256 782 382 676, WhatsApp us or send the form. We reply within 24 hours." schema={[breadcrumbs(crumbs), { '@type': 'ContactPage', name: 'Contact Salvince Tours and Travel' }]}>
+  <PageHero crumbs={crumbs} eyebrow="Contact" title="Plan your safari with us" lead="Send the form for a tailored quote within 24 hours, or reach us directly." />
+  <section class="section"><div class="wrap ct">
+    <InquiryForm />
+    <div class="ct__d">
+      <h2>Talk to a planner</h2>
+      <p><a class="btn btn--wa" href={waLink('Hello Salvince, I would like to plan a safari.')} data-track="whatsapp_click" rel="noopener">WhatsApp us</a></p>
+      <p>Phone:<br />{SITE.phones.map((p, i) => <><a href={`tel:${p}`} data-track="phone_click">{SITE.phonesDisplay[i]}</a><br /></>)}</p>
+      <p>Email:<br /><a href={`mailto:${SITE.email}`} data-track="email_click">{SITE.email}</a></p>
+      <p>Office: {SITE.address.locality}, {SITE.address.countryName}</p>
+    </div>
+  </div></section>
+</Base>
+<style>.ct { display: grid; gap: 2.5rem; } @media (min-width: 960px) { .ct { grid-template-columns: 1.6fr 1fr; } }</style>

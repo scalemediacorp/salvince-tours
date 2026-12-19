@@ -1,0 +1,65 @@
+---
+import { NAV, SITE, waLink } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="logo" aria-label={`${SITE.name} home`}>
+      <img class="logo__img" src="/logo-112.webp" width="56" height="56" alt="" />
+      <span class="logo__txt">Salvince<small>Tours &amp; Travel</small></span>
+    </a>
+    <nav aria-label="Main">
+      <details class="mnav">
+        <summary aria-label="Menu">Menu</summary>
+        <ul>
+          {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+          <li class="mnav__cta"><a class="btn btn--primary" href="/contact-us/">Plan my safari</a></li>
+        </ul>
+      </details>
+    </nav>
+    <a class="btn btn--primary hdr__cta" href="/contact-us/">Plan my safari</a>
+  </div>
+  <div class="topbar">
+    <div class="wrap">
+      <span>{SITE.license}</span>
+      <a href={`tel:${SITE.phones[0]}`} data-track="phone_click">{SITE.phonesDisplay[0]}</a>
+      <a href={waLink('Hello Salvince, I would like to plan a safari.')} rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</header>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: rgb(255 253 248 / .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .hdr__in { display: flex; align-items: center; gap: 1.5rem; padding-block: .7rem; }
+  .logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--forest-900); }
+  .logo__img { width: 56px; height: 56px; border-radius: 50%; }
+  .logo__txt { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1; display: flex; flex-direction: column; }
+  .logo__txt small { font-family: var(--font-body); font-weight: 500; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-top: .2rem; }
+  nav { margin-left: auto; }
+  .mnav summary { list-style: none; cursor: pointer; font-weight: 600; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 999px; }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav ul { list-style: none; margin: 0; padding: 1rem; position: absolute; right: 1rem; top: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 240px; }
+  .mnav li a:not(.btn) { display: block; padding: .55rem .25rem; text-decoration: none; color: var(--ink); font-weight: 500; }
+  .mnav a[aria-current] { color: var(--ochre-600); }
+  .mnav__cta { margin-top: .5rem; }
+  .hdr__cta { display: none; }
+  .topbar { background: var(--forest-900); color: var(--bone); font-size: var(--step--1); }
+  .topbar .wrap { display: flex; gap: 1.25rem; justify-content: flex-end; padding-block: .3rem; }
+  .topbar span { margin-right: auto; opacity: .8; }
+  .topbar a { color: var(--bone); text-decoration: none; }
+  @media (max-width: 640px) { .topbar span { display: none; } }
+  @media (min-width: 1040px) {
+    .mnav summary { display: none; }
+    .mnav ul { display: flex !important; position: static; border: 0; box-shadow: none; padding: 0; gap: 1.2rem; background: none; }
+    .mnav__cta { display: none; }
+    .hdr__cta { display: inline-flex; }
+    .mnav li a:not(.btn) { font-size: .95rem; }
+  }
+  @media (min-width: 1040px) { .mnav:not([open]) ul { display: flex; } }
+</style>
+<script>
+  // Desktop: keep the nav <details> open so links are always visible.
+  const d = document.querySelector<HTMLDetailsElement>('.mnav');
+  const mq = matchMedia('(min-width: 1040px)');
+  const sync = () => { if (d) d.open = mq.matches; };
+  sync(); mq.addEventListener('change', sync);
+</script>

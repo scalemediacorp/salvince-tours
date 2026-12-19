@@ -1,0 +1,37 @@
+---
+import TourCard from './TourCard.astro';
+import type { Tour } from '../data/tours';
+interface Props { tours: Tour[] }
+const { tours } = Astro.props;
+---
+<div class="filters" role="group" aria-label="Filter safaris">
+  <label>Length<select data-f="days"><option value="">Any</option><option value="1-4">Up to 4 days</option><option value="5-8">5 to 8 days</option><option value="9-99">9 days or more</option></select></label>
+  <label>Budget per person<select data-f="price"><option value="">Any</option><option value="0-1500">Under $1,500</option><option value="1500-3000">$1,500 to $3,000</option><option value="3000-99999">Over $3,000</option></select></label>
+  <label>Experience<select data-f="type"><option value="">Any</option><option value="gorilla">Gorillas</option><option value="chimpanzee">Chimpanzees</option><option value="wildlife">Wildlife</option><option value="hiking">Hiking</option></select></label>
+</div>
+<div class="grid grid-3 tl">
+  {tours.map((t) => <div data-days={t.days} data-price={t.priceFrom ?? ''} data-types={t.types.join(' ')}><TourCard tour={t} headingLevel="h2" /></div>)}
+</div>
+<p class="tl__none" hidden>No safari matches those filters. <a href="/contact-us/">Ask us for a custom trip.</a></p>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+  .filters label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 600; color: var(--ink-2); gap: .3rem; }
+  .filters select { font: inherit; padding: .55rem .8rem; border-radius: var(--radius-sm); border: 1px solid var(--line); background: #fff; min-width: 190px; }
+  .tl > div { display: flex; } .tl > div[hidden] { display: none; } .tl > div > :global(*) { flex: 1; }
+</style>
+<script>
+  const sel = document.querySelectorAll<HTMLSelectElement>('.filters select');
+  const items = document.querySelectorAll<HTMLElement>('.tl > div');
+  const none = document.querySelector<HTMLElement>('.tl__none');
+  const inRange = (v: string, r: string) => { if (!r) return true; if (!v) return false; const [a, b] = r.split('-').map(Number); return +v >= a && +v <= b; };
+  const apply = () => {
+    const f = Object.fromEntries([...sel].map((s) => [s.dataset.f, s.value]));
+    let n = 0;
+    items.forEach((el) => {
+      const ok = inRange(el.dataset.days!, f.days) && inRange(el.dataset.price!, f.price) && (!f.type || el.dataset.types!.split(' ').includes(f.type));
+      el.hidden = !ok; if (ok) n++;
+    });
+    if (none) none.hidden = n > 0;
+  };
+  sel.forEach((s) => s.addEventListener('change', apply));
+</script>

@@ -1,0 +1,27 @@
+---
+import { type Tour, tourUrl, fmtUSD } from '../data/tours';
+interface Props { tour: Tour; headingLevel?: 'h2' | 'h3' }
+const { tour: t, headingLevel: H = 'h3' } = Astro.props;
+---
+<article class="card">
+  <div class="ph card__img" aria-hidden="true">{t.parks[0]}</div>
+  <div class="card__body">
+    <p class="card__meta">{t.days} days · {t.nights} nights · {t.types.includes('gorilla') ? 'Gorilla trek' : t.types.includes('chimpanzee') ? 'Chimp trek' : t.types.includes('hiking') ? 'Trek' : 'Wildlife'}</p>
+    <H class="card__t"><a href={tourUrl(t)}>{t.title}</a></H>
+    <p class="card__s">{t.summary}</p>
+    <p class="card__price">{t.priceFrom ? <>From <strong>{fmtUSD(t.priceFrom)}</strong> per person</> : <>Price on request</>}</p>
+  </div>
+</article>
+<style>
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; position: relative; transition: box-shadow .2s, transform .2s; }
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .card__img { aspect-ratio: 16 / 10; }
+  .card__body { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .card__meta { font-size: var(--step--1); color: var(--ochre-600); font-weight: 600; margin-bottom: .4rem; }
+  .card__t { font-size: 1.3rem; margin-bottom: .5rem; }
+  .card__t a { color: var(--forest-900); text-decoration: none; }
+  .card__t a::after { content: ''; position: absolute; inset: 0; }
+  .card__s { color: var(--ink-2); font-size: .95rem; flex: 1; }
+  .card__price { margin: 0; padding-top: .8rem; border-top: 1px solid var(--line); }
+  .card__price strong { font-family: var(--font-display); font-size: 1.35rem; color: var(--forest-900); }
+</style>
