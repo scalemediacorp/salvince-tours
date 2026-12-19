@@ -266,6 +266,11 @@ for (const t of TOURS) {
   const junkOverview = /Remove entrance fees/i.test(im.overviewHtml);
   if (im.overviewHtml && !junkOverview) t.overviewHtml = im.overviewHtml;
   const isStub = !t.summary;
+  if (isStub && t.overviewHtml) {
+    const plain = t.overviewHtml.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const first = plain.match(/^.{40,220}?[.!?](\s|$)/)?.[0] ?? plain.slice(0, 180);
+    t.summary = first.trim();
+  }
   if (isStub) {
     if (im.included?.length) t.included = [...(t.permit === 'gorilla' ? ['Gorilla trekking permit (one per person)'] : []), ...im.included.map(tidyItem)];
     if (im.excluded?.length) t.excluded = im.excluded.map(tidyItem);
