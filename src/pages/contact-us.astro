@@ -15,7 +15,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Contact Us', url: '/contact
       <p><a class="btn btn--wa" href={waLink('Hello Salvince, I would like to plan a safari.')} data-track="whatsapp_click" rel="noopener">WhatsApp us</a></p>
       <p>Phone:<br />{SITE.phones.map((p, i) => <><a href={`tel:${p}`} data-track="phone_click">{SITE.phonesDisplay[i]}</a><br /></>)}</p>
       <p>Email:<br /><a href={`mailto:${SITE.email}`} data-track="email_click">{SITE.email}</a></p>
-      <p>Office: {SITE.address.locality}, {SITE.address.countryName}</p>
+      <p>Office:<br />{SITE.address.street}<br />{SITE.address.locality}, {SITE.address.countryName}<br /><a href={`https://www.google.com/maps?q=${SITE.address.geo.lat},${SITE.address.geo.lng}`} rel="noopener">Open in Google Maps</a></p>
     </div>
   </div></section>
 </Base>

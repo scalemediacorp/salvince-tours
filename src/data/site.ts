@@ -13,12 +13,20 @@ export const SITE = {
   // TODO(confirm with Vincent): which number is on WhatsApp for tour bookings.
   whatsapp: '256782382676',
   address: {
+    street: 'Centenary Park, Wampewo Avenue, Kololo',
     locality: 'Kampala',
+    region: 'Central Division',
+    geo: { lat: 0.322802, lng: 32.596185 },
     country: 'UG',
     countryName: 'Uganda',
   },
   languages: ['English', 'French', 'Spanish', 'German'],
   license: 'Uganda Tourism Board (UTB) licensed tour operator',
+  // From Vincent's documents, received 20 Dec 2026.
+  licences: [
+    { name: 'Uganda Tourism Board tourism operating licence (tour and travel)', number: 'UTB/RTT/TT/2025/101729', validUntil: '2027-12-08', issuer: 'Uganda Tourism Board' },
+    { name: 'KCCA trade licence (travel and tour agents)', number: 'TL-2026-015611', validUntil: '2027-12-02', issuer: 'Kampala Capital City Authority' },
+  ],
   social: {
     facebook: 'https://www.facebook.com/Salvincetours/',
   },

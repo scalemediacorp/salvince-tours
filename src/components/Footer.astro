@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
     <div>
       <p class="ftr__brand">{SITE.name}</p>
       <p>{SITE.tagline}</p>
-      <p>{SITE.license}.</p>
+      <p>{SITE.license}, licence no. {SITE.licences[0].number}. <a href="/accreditations/">Our licences</a></p>
     </div>
     <div>
       <p class="ftr__h">Popular safaris</p>
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
       <p class="ftr__h">Talk to us</p>
       {SITE.phones.map((p, i) => <a href={`tel:${p}`} data-track="phone_click">{SITE.phonesDisplay[i]}</a>)}
       <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <span>{SITE.address.locality}, {SITE.address.countryName}</span>
+      <span>{SITE.address.street}, {SITE.address.locality}, {SITE.address.countryName}</span>
       <a href={SITE.social.facebook} rel="noopener">Facebook</a>
     </address>
   </div>
